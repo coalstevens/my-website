@@ -1,472 +1,646 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cole Stevens</title>
-    <meta name="description"
-        content="Portfolio of Cole Stevens, a Mechatronics Engineer with a focus on software and system integration. Explore projects in C, C#, Unity, and more.">
-    <meta name="keywords"
-        content="embedded, mechatronics, portfolio, software, engineering, C, C#, Unity, game design, firmware, hardware, mechanical design, automation, biomedical">
-    <meta name="author" content="Cole Stevens">
-    <meta property="og:title" content="Cole Stevens - Mechatronics Engineer">
-    <meta property="og:description"
-        content="Portfolio of Cole Stevens, a Mechatronics Engineer with a focus on software and system integration. Explore projects in C, C#, Unity, and more.">
-    <meta property="og:url" content="https://github.com/coalstevens">
-    <meta property="og:type" content="website">
-    <link rel="stylesheet" href="assets/css/portfolio.min.css">
+    <meta
+      name="description"
+      content="Portfolio of Cole Stevens, a Mechatronics Engineer with a focus on software and system integration. Explore projects in C, C#, Unity, and more."
+    />
+    <meta
+      name="keywords"
+      content="embedded, mechatronics, portfolio, software, engineering, C, C#, Unity, game design, firmware, hardware, mechanical design, automation, biomedical"
+    />
+    <meta name="author" content="Cole Stevens" />
+    <meta property="og:title" content="Cole Stevens - Mechatronics Engineer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Cole Stevens, a Mechatronics Engineer with a focus on software and system integration. Explore projects in C, C#, Unity, and more."
+    />
+    <meta property="og:url" content="https://github.com/coalstevens" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="assets/css/portfolio.min.css" />
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/page-navigation.js?v=2" defer></script>
-    <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
-</head>
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+  </head>
 
-<body>
+  <body>
     <a class="skip-link" href="#AboutMe">Skip to content</a>
     <div class="container" data-page-transition>
-        <header class="sidebar">
-            <h1 class="page-title">Cole Stevens</h1>
-            <nav aria-label="Portfolio sections">
-                <p class="blurb">i like figuring out how things work, then making something of my own.</p>
-                <div class="table-of-contents-link" data-section="AboutMe">
-                    <div class="nav-line"></div>
-                    <a href="#AboutMe" class="nav-link">about</a>
+      <header class="sidebar">
+        <h1 class="page-title">Cole Stevens</h1>
+        <nav aria-label="Portfolio sections">
+          <p class="blurb">
+            i like figuring out how things work, then making something of my
+            own.
+          </p>
+          <div class="table-of-contents-link" data-section="AboutMe">
+            <div class="nav-line"></div>
+            <a href="#AboutMe" class="nav-link">about</a>
+          </div>
+          <div class="table-of-contents-link" data-section="Resume">
+            <div class="nav-line"></div>
+            <a href="#Resume" class="nav-link">resume</a>
+          </div>
+          <div class="table-of-contents-link" data-section="Projects">
+            <div class="nav-line"></div>
+            <a href="#Projects" class="nav-link">projects</a>
+          </div>
+          <div class="social-theme-wrapper">
+            <div class="social-link-group">
+              <a
+                href="https://github.com/coalstevens"
+                target="_blank"
+                class="social-icon-link"
+                rel="noopener noreferrer"
+                ><img src="assets/icons/github.svg" alt="GitHub"
+              /></a>
+              <a
+                href="https://www.linkedin.com/in/cole-stevens-19288518b/"
+                target="_blank"
+                class="social-icon-link"
+                rel="noopener noreferrer"
+                ><img src="assets/icons/linkedin.svg" alt="LinkedIn"
+              /></a>
+              <a
+                href="https://www.instagram.com/coyaclimbs/"
+                target="_blank"
+                class="social-icon-link"
+                rel="noopener noreferrer"
+                ><img src="assets/icons/instagram.svg" alt="Instagram"
+              /></a>
+              <a
+                href="https://coalstevens.itch.io/"
+                target="_blank"
+                class="social-icon-link"
+                rel="noopener noreferrer"
+                ><img src="assets/icons/itch.svg" alt="Itch.io"
+              /></a>
+            </div>
+            <div class="theme-toggle">
+              <input
+                type="checkbox"
+                id="theme-toggle"
+                class="theme-toggle-input"
+                aria-label="Use paper theme"
+              />
+              <label for="theme-toggle" class="theme-toggle-label">
+                <span class="theme-toggle-icon sun" aria-hidden="true">☾</span>
+                <span class="theme-toggle-icon moon" aria-hidden="true">☼</span>
+              </label>
+            </div>
+          </div>
+          <div class="bookmark-links">
+            <a
+              href="assets/documents/Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bookmark-link"
+            >
+              <span>resume</span><span class="link-type">PDF</span>
+            </a>
+            <a href="workouts/" class="bookmark-link" data-zoom="out">
+              <span>workouts</span><span class="link-type">app</span>
+            </a>
+          </div>
+        </nav>
+      </header>
+      <main class="content">
+        <section
+          id="AboutMe"
+          class="aboutme"
+          tabindex="-1"
+          aria-labelledby="about-title"
+        >
+          <h2 id="about-title" class="section-title">
+            <span>01</span> A little background
+          </h2>
+          <p>
+            I'm a mechatronics engineer with experience designing biomedical
+            instruments and custom automation equipment. My work has covered
+            mechanical design, prototyping, and the hardware and software needed
+            to get a system running.
+          </p>
+          <p>
+            Writing software is the part I enjoy most, whether it's controlling
+            equipment, running a game, or making a website work. I'm currently
+            pursuing a master's in computer science to deepen my knowledge of
+            systems and AI.
+          </p>
+          <p>
+            I focus on creating systems that are comprehensive and intuitive. I
+            believe the best solutions are the ones you don't notice, because
+            they just work.
+          </p>
+        </section>
+        <section id="Resume" aria-labelledby="resume-title">
+          <h2 id="resume-title" class="section-title">
+            <span>02</span> Work &amp; study
+          </h2>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Sept 2025 — Present</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">Georgia Institute of Technology</h3>
+              <div class="role-wrapper">
+                <div class="info">Master of Science in Computer Science</div>
+              </div>
+              <div class="summary">
+                Specializing in Artificial Intelligence, with elective
+                coursework focusing on core computer science systems.
+                Anticipated graduation: August 2027.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">AI</div>
+                <div class="skill">Computer Systems</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Nov 2025 — Present</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">International Waters Governance</h3>
+              <div class="role-wrapper">
+                <div class="info">Front-End Web Developer (Part-time)</div>
+                <div class="info">|</div>
+                <div class="info">Remote</div>
+              </div>
+              <div class="summary">
+                Migrating the organization website from Weebly to WordPress.
+                Updating site content and structure. Creating new and adapting
+                existing custom scripted HTML components.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">WordPress</div>
+                <div class="skill">HTML/CSS</div>
+                <div class="skill">Web Migration</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Sept 2024 — Aug 2025</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">Scale AI</h3>
+              <div class="role-wrapper">
+                <div class="info">Freelance Math/Engineering Expert</div>
+                <div class="info">|</div>
+                <div class="info">Remote</div>
+              </div>
+              <div class="summary">
+                Trained generative AI models by prompting and evaluating math
+                and engineering specific responses.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Prompt Engineering</div>
+                <div class="skill">RLHF</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Mar 2023 — May 2024</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">International Travel</h3>
+              <p class="summary">
+                Traveled and climbed through Europe and Southeast Asia,
+                volunteering on farms and connecting with people from around the
+                world. Along the way, I built a Unity-based RPG to sharpen my
+                skills in system architecture and game design.
+              </p>
+              <div class="skill-wrapper">
+                <div class="skill">Unity</div>
+                <div class="skill">C#</div>
+                <div class="skill">Pixel Art</div>
+                <div class="skill">Shaders</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Jun 2021 — Feb 2023</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">STEMCELL Technologies</h3>
+              <div class="role-wrapper">
+                <div class="info">Associate Mechanical Engineer</div>
+                <div class="info">|</div>
+                <div class="info">Vancouver, BC</div>
+              </div>
+              <p class="summary">
+                Designed and tested laboratory automation systems and
+                consumables. Co-inventor on
+                <a
+                  href="https://patents.google.com/patent/WO2024103186A1"
+                  target="_blank"
+                  class="inline-link"
+                  rel="noopener noreferrer"
+                  >WO2024103186A1 – Automated Fluid Exchange System</a
+                >. Led development of bare-metal mechatronic manufacturing
+                equipment and custom test automation.
+              </p>
+              <div class="skill-wrapper">
+                <div class="skill">Embedded C</div>
+                <div class="skill">I/O Devices</div>
+                <div class="skill">C++</div>
+                <div class="skill">SolidWorks</div>
+                <div class="skill">Design Of Experiments</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Graduated May 2021</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">University of British Columbia</h3>
+              <div class="role-wrapper">
+                <div class="info">
+                  Bachelor of Applied Science, Mechanical Engineering
                 </div>
-                <div class="table-of-contents-link" data-section="Resume">
-                    <div class="nav-line"></div>
-                    <a href="#Resume" class="nav-link">resume</a>
-                </div>
-                <div class="table-of-contents-link" data-section="Projects">
-                    <div class="nav-line"></div>
-                    <a href="#Projects" class="nav-link">projects</a>
-                </div>
-                <div class="social-theme-wrapper">
-                    <div class="social-link-group">
-                        <a href="https://github.com/coalstevens" target="_blank" class="social-icon-link"
-                            rel="noopener noreferrer"><img src="assets/icons/github.svg" alt="GitHub"></a>
-                        <a href="https://www.linkedin.com/in/cole-stevens-19288518b/" target="_blank"
-                            class="social-icon-link" rel="noopener noreferrer"><img src="assets/icons/linkedin.svg"
-                                alt="LinkedIn"></a>
-                        <a href="https://www.instagram.com/coyaclimbs/" target="_blank" class="social-icon-link"
-                            rel="noopener noreferrer"><img src="assets/icons/instagram.svg" alt="Instagram"></a>
-                        <a href="https://coalstevens.itch.io/" target="_blank" class="social-icon-link"
-                            rel="noopener noreferrer"><img src="assets/icons/itch.svg" alt="Itch.io"></a>
-                    </div>
-                    <div class="theme-toggle">
-                        <input type="checkbox" id="theme-toggle" class="theme-toggle-input" aria-label="Use paper theme">
-                        <label for="theme-toggle" class="theme-toggle-label">
-                            <span class="theme-toggle-icon sun" aria-hidden="true">☾</span>
-                            <span class="theme-toggle-icon moon" aria-hidden="true">☼</span>
-                        </label>
-                    </div>
-                </div>
-                <div class="bookmark-links">
-                    <a href="assets/documents/Resume.pdf" target="_blank" rel="noopener noreferrer" class="bookmark-link">
-                        <span>resume</span><span class="link-type">PDF</span>
-                    </a>
-                    <a href="workouts/" class="bookmark-link" data-zoom="out">
-                        <span>workouts</span><span class="link-type">app</span>
-                    </a>
-                </div>
-            </nav>
-        </header>
-        <main class="content">
-            <section id="AboutMe" class="aboutme" tabindex="-1" aria-labelledby="about-title">
-                <h2 id="about-title" class="section-title"><span>01</span> A little background</h2>
-                <p>I'm a mechatronics engineer with experience designing biomedical instruments and
-                    custom automation equipment. My work has covered mechanical design, prototyping, and the hardware and
-                    software needed to get a system running.</p>
-                <p>Writing software is the part I enjoy most, whether it's
-                    controlling equipment, running a game, or making a website work. I'm currently pursuing a master's in
-                    computer science to deepen my knowledge of systems and AI.</p>
-                <p>I focus on creating systems that are comprehensive and intuitive. I believe the best solutions are
-                    the ones you don't notice, because they just work.</p>
-            </section>
-            <section id="Resume" aria-labelledby="resume-title">
-                <h2 id="resume-title" class="section-title"><span>02</span> Work &amp; study</h2>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Sept 2025 — Present</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">Georgia Institute of Technology</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Master of Science in Computer Science</div>
-                        </div>
-                        <div class="summary">
-                            Specializing in Artificial Intelligence, with elective coursework focusing on core computer
-                            science systems. Anticipated graduation: August 2027.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">AI</div>
-                            <div class="skill">Computer Systems</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Nov 2025 — Present</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">International Waters Governance</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Front-End Web Developer (Part-time)</div>
-                            <div class="info">|</div>
-                            <div class="info">Remote</div>
-                        </div>
-                        <div class="summary">
-                            Migrating the organization website from Weebly to WordPress.
-                            Updating site content and structure.
-                            Creating new and adapting existing custom scripted HTML components.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">WordPress</div>
-                            <div class="skill">HTML/CSS</div>
-                            <div class="skill">Web Migration</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Sept 2024 — Aug 2025</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">Scale AI</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Freelance Math/Engineering Expert</div>
-                            <div class="info">|</div>
-                            <div class="info">Remote</div>
-                        </div>
-                        <div class="summary">
-                            Trained generative AI models by prompting and evaluating math and engineering
-                            specific responses.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Prompt Engineering</div>
-                            <div class="skill">RLHF</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Mar 2023 — May 2024</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">International Travel</h3>
-                        <p class="summary">
-                            Traveled and climbed through Europe and Southeast Asia, volunteering on farms and
-                            connecting with people from around the world. Along the way, I built a Unity-based RPG to
-                            sharpen my skills in system architecture and game design.
-                        </p>
-                        <div class="skill-wrapper">
-                            <div class="skill">Unity</div>
-                            <div class="skill">C#</div>
-                            <div class="skill">Pixel Art</div>
-                            <div class="skill">Shaders</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Jun 2021 — Feb 2023</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">STEMCELL Technologies</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Associate Mechanical Engineer</div>
-                            <div class="info">|</div>
-                            <div class="info">Vancouver, BC</div>
-                        </div>
-                        <p class="summary">
-                            Designed and tested laboratory automation systems and consumables. Co-inventor on <a
-                                href="https://patents.google.com/patent/WO2024103186A1" target="_blank"
-                                class="inline-link" rel="noopener noreferrer">WO2024103186A1 – Automated Fluid Exchange
-                                System</a>.
-                            Led development of bare-metal mechatronic manufacturing equipment
-                            and custom test automation.
-                        </p>
-                        <div class="skill-wrapper">
-                            <div class="skill">Embedded C</div>
-                            <div class="skill">I/O Devices</div>
-                            <div class="skill">C++</div>
-                            <div class="skill">SolidWorks</div>
-                            <div class="skill">Design Of Experiments</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Graduated May 2021</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">University of British Columbia</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Bachelor of Applied Science, Mechanical Engineering</div>
-                        </div>
-                        <div class="summary">
-                            Interdisciplinary degree in mechanical, electrical, and computer engineering. Graduated with
-                            Distinction (86% average) and completed the Cooperative Education Program.
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">Jan 2020 — Mar 2020</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">STEMCELL Technologies</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Instrumentation Co-op</div>
-                            <div class="info">|</div>
-                            <div class="info">Vancouver, BC</div>
-                        </div>
-                        <p class="summary">
-                            Supported prototyping and testing across the R&D team, focusing on mechanical design and
-                            hands-on builds for <a
-                                href="https://www.ctvnews.ca/vancouver/article/this-technology-could-lead-to-new-treatments-and-cures-for-severe-childhood-illnesses/"
-                                target="_blank" class="inline-link" rel="noopener noreferrer">laboratory automation</a>.
-                            I created wiring harness
-                            drawings, assembled systems, and helped
-                            troubleshoot early prototypes.
-                        </p>
-                        <div class="skill-wrapper">
-                            <div class="skill">Electronics</div>
-                            <div class="skill">Machined Parts Design</div>
-                            <div class="skill">3D-Printing</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">May 2018 — Dec 2018</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">Signify</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Continuous Improvement Co-op</div>
-                            <div class="info">|</div>
-                            <div class="info">Langley, BC</div>
-                        </div>
-                        <div class="summary">
-                            Built tools and equipment for teams across the factory—from custom process machines to
-                            factory flow and safety systems. I created an employee database in Microsoft Access with
-                            SQL, automated document creation with VBA, and helped connect engineering with
-                            day-to-day operations.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">SQL</div>
-                            <div class="skill">VBA</div>
-                            <div class="skill">Lean Manufacturing</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-wrapper">
-                    <div class="date-wrapper">
-                        <div class="date-text">May 2017 - Aug 2017</div>
-                    </div>
-                    <div class="job-detail-wrapper">
-                        <h3 class="company">StraightLine Bicycles</h3>
-                        <div class="role-wrapper">
-                            <div class="info">Bike Mechanic</div>
-                            <div class="info">|</div>
-                            <div class="info">Fernie, BC</div>
-                        </div>
-                        <div class="summary">
-                            Fixed high-end mountain bikes. Rebuilt brakes, tuned suspension, swapped drivetrains. Got
-                            good at diagnosing tricky issues quickly and making sure nothing fell apart on the
-                            trail.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Diagnostics</div>
-                            <div class="skill">Repair</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section id="Projects" class="projects" aria-labelledby="projects-title">
-                <h2 id="projects-title" class="section-title"><span>03</span> Things I've made</h2>
-                <div class="project-wrapper" data-link-src="workouts/">
-                    <div class="image-wrapper">
-                        <img src="assets/images/workout-log.webp" loading="lazy" alt="Workout log with exercise sheets and training history" class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title"><a href="workouts/" class="inline-link" data-zoom="out">Workout log ↗</a></h3>
-                        <div class="summary">
-                            A log for recording and analyzing workouts, specific to the workflow I like.
-                            Features editable exercise templates, an archive of past sessions, and analytics
-                            for tracking training frequency and exercise progression.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">JavaScript</div>
-                            <div class="skill">HTML/CSS</div>
-                            <div class="skill">Data Visualization</div>
-                            <div class="skill">Interface Design</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-link-src="https://coalstevens.itch.io/">
-                    <div class="image-wrapper">
-                        <img src="assets/images/fishblitz_cap.webp" loading="lazy" alt="fishBlitz Unity Game"
-                            class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">fishBLITZ Unity Game ↗ - Ongoing</h3>
-                        <div class="summary">
-                            I'm building a top-down role-playing game from scratch in Unity, designing everything from
-                            gameplay systems to art. My focus is on exploring system architecture patterns to sharpen my
-                            high-level programming skills. Along the way, I'm deepening my understanding of the Unity
-                            API, writing custom shaders, and creating original art assets to bring the game to life.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">C#</div>
-                            <div class="skill">Unity</div>
-                            <div class="skill">Pixel Art</div>
-                            <div class="skill">Shaders</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-link-src="https://github.com/coalstevens/CHIP8Emulator">
-                    <div class="image-wrapper">
-                        <img src="assets/images/chip8_logo.svg" loading="lazy" alt="CHIP8 Emulator" class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">CHIP-8 Emulator ↗ - 2024</h3>
-                        <div class="summary">
-                            I built a CHIP-8 emulator, a classic starter project for learning how emulators work. The
-                            toughest part wasn't decoding opcodes, it was wrangling SDL to handle graphics and input
-                            properly.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">C</div>
-                            <div class="skill">SDL2</div>
-                            <div class="skill">Low Level Systems</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-link-src="https://www.zaber.com/">
-                    <div class="image-wrapper">
-                        <img src="assets/images/zaber_logo.webp" loading="lazy" alt="Zaber Capstone" class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Capstone for Zaber Technologies ↗ - 2021</h3>
-                        <div class="summary">
-                            My capstone team and I partnered with Zaber Technologies to improve the resolution and
-                            reliability of their interferometer system. By analyzing environmental effects and designing
-                            a physical datum, we reduced noise and improved measurement stability at the nanometer
-                            scale.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Fourier Analysis</div>
-                            <div class="skill">FEA</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-video-src="assets/videos/barge_demo.mp4">
-                    <div class="image-wrapper">
-                        <img src="assets/images/barge_pic.webp" loading="lazy" alt="Barge Mechatronics Project"
-                            class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Rocket Barge - 2019</h3>
-                        <div class="summary">
-                            In a mechanical engineering course, we designed a barge to transport a rocket, similar to
-                            those used by SpaceX. Our design didn't have the fastest hull shape, but it could maneuver
-                            quickly without tipping the rocket. It was a fun challenge that blended hands-on design with
-                            principles of buoyancy and control.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Balance</div>
-                            <div class="skill">Material Selection</div>
-                            <div class="skill">Vessel Design</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-video-src="assets/videos/train_demo.mp4">
-                    <div class="image-wrapper">
-                        <img src="assets/images/train_pic.webp" loading="lazy" alt="Train University Project"
-                            class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Rail Rider - 2019</h3>
-                        <div class="summary">
-                            In a mechanical design course, we built a train to run an obstacle course. Ours was wildly
-                            overpowered for how little grip it had, so it sped around the track in a near-constant
-                            burnout.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Engineering Design Cycle</div>
-                            <div class="skill">Prototyping</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-img-src="assets/images/tree_pic.jpg">
-                    <div class="image-wrapper">
-                        <img src="assets/images/tree_pic.webp" loading="lazy" alt="Jewellery Tree" class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Jewellery Tree - 2019</h3>
-                        <div class="summary">
-                            I designed, 3D printed, and hand painted a custom jewelry tree for my partner, combining
-                            practical design with a personal touch.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">3D Printing</div>
-                            <div class="skill">Mechanical Design</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-img-src="assets/images/philips_projects.png">
-                    <div class="image-wrapper">
-                        <img src="assets/images/philips_pic.webp" loading="lazy" alt="Philip's Lighting" class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Signify Projects - 2018</h3>
-                        <div class="summary">
-                            I completed an engineering co-op at Signify (formerly Philip's Lighting), where I focused on
-                            continuous improvement for the factory floor. I designed and built a variety of tools and
-                            systems to support production and streamline workflows. Linked below are a few examples of
-                            the solutions I created.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Sheet Metal Design</div>
-                            <div class="skill">Lean Manufacturing</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-wrapper" data-video-src="assets/videos/claw_demo.mp4">
-                    <div class="image-wrapper">
-                        <img src="assets/images/claw_pic.webp" loading="lazy" alt="Claw University Project"
-                            class="project-image">
-                    </div>
-                    <div class="project-detail-wrapper">
-                        <h3 class="project-title">Claw - 2017</h3>
-                        <div class="summary">
-                            My design team built a remote-operated claw to pick up a range of small household
-                            objects—cans,
-                            cloths, rulers, pencils, and more. It was suspended on the end of a long cord and used sonar
-                            to
-                            trigger actuation. The final design was incredibly reliable, and I was proud of how well it
-                            performed.
-                        </div>
-                        <div class="skill-wrapper">
-                            <div class="skill">Embedded System</div>
-                            <div class="skill">Sonar</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+              </div>
+              <div class="summary">
+                Interdisciplinary degree in mechanical, electrical, and computer
+                engineering. Graduated with Distinction (86% average) and
+                completed the Cooperative Education Program.
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">Jan 2020 — Mar 2020</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">STEMCELL Technologies</h3>
+              <div class="role-wrapper">
+                <div class="info">Instrumentation Co-op</div>
+                <div class="info">|</div>
+                <div class="info">Vancouver, BC</div>
+              </div>
+              <p class="summary">
+                Supported prototyping and testing across the R&D team, focusing
+                on mechanical design and hands-on builds for
+                <a
+                  href="https://www.ctvnews.ca/vancouver/article/this-technology-could-lead-to-new-treatments-and-cures-for-severe-childhood-illnesses/"
+                  target="_blank"
+                  class="inline-link"
+                  rel="noopener noreferrer"
+                  >laboratory automation</a
+                >. I created wiring harness drawings, assembled systems, and
+                helped troubleshoot early prototypes.
+              </p>
+              <div class="skill-wrapper">
+                <div class="skill">Electronics</div>
+                <div class="skill">Machined Parts Design</div>
+                <div class="skill">3D-Printing</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">May 2018 — Dec 2018</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">Signify</h3>
+              <div class="role-wrapper">
+                <div class="info">Continuous Improvement Co-op</div>
+                <div class="info">|</div>
+                <div class="info">Langley, BC</div>
+              </div>
+              <div class="summary">
+                Built tools and equipment for teams across the factory—from
+                custom process machines to factory flow and safety systems. I
+                created an employee database in Microsoft Access with SQL,
+                automated document creation with VBA, and helped connect
+                engineering with day-to-day operations.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">SQL</div>
+                <div class="skill">VBA</div>
+                <div class="skill">Lean Manufacturing</div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-wrapper">
+            <div class="date-wrapper">
+              <div class="date-text">May 2017 - Aug 2017</div>
+            </div>
+            <div class="job-detail-wrapper">
+              <h3 class="company">StraightLine Bicycles</h3>
+              <div class="role-wrapper">
+                <div class="info">Bike Mechanic</div>
+                <div class="info">|</div>
+                <div class="info">Fernie, BC</div>
+              </div>
+              <div class="summary">
+                Fixed high-end mountain bikes. Rebuilt brakes, tuned suspension,
+                swapped drivetrains. Got good at diagnosing tricky issues
+                quickly and making sure nothing fell apart on the trail.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Diagnostics</div>
+                <div class="skill">Repair</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          id="Projects"
+          class="projects"
+          aria-labelledby="projects-title"
+        >
+          <h2 id="projects-title" class="section-title">
+            <span>03</span> Things I've made
+          </h2>
+          <div class="project-wrapper" data-link-src="workouts/">
+            <div class="image-wrapper">
+              <img
+                src="assets/images/workout-log.webp"
+                loading="lazy"
+                alt="Workout log with exercise sheets and training history"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">
+                <a href="workouts/" class="inline-link" data-zoom="out"
+                  >Workout log ↗</a
+                >
+              </h3>
+              <div class="summary">
+                A log for recording and analyzing workouts, specific to the
+                workflow I like. Features editable exercise templates, an
+                archive of past sessions, and analytics for tracking training
+                frequency and exercise progression.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">JavaScript</div>
+                <div class="skill">HTML/CSS</div>
+                <div class="skill">Data Visualization</div>
+                <div class="skill">Interface Design</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-link-src="https://coalstevens.itch.io/"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/fishblitz_cap.webp"
+                loading="lazy"
+                alt="fishBlitz Unity Game"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">fishBLITZ Unity Game ↗ - Ongoing</h3>
+              <div class="summary">
+                I'm building a top-down role-playing game from scratch in Unity,
+                designing everything from gameplay systems to art. My focus is
+                on exploring system architecture patterns to sharpen my
+                high-level programming skills. Along the way, I'm deepening my
+                understanding of the Unity API, writing custom shaders, and
+                creating original art assets to bring the game to life.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">C#</div>
+                <div class="skill">Unity</div>
+                <div class="skill">Pixel Art</div>
+                <div class="skill">Shaders</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-link-src="https://github.com/coalstevens/CHIP8Emulator"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/chip8_logo.svg"
+                loading="lazy"
+                alt="CHIP8 Emulator"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">CHIP-8 Emulator ↗ - 2024</h3>
+              <div class="summary">
+                I built a CHIP-8 emulator, a classic starter project for
+                learning how emulators work. The toughest part wasn't decoding
+                opcodes, it was wrangling SDL to handle graphics and input
+                properly.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">C</div>
+                <div class="skill">SDL2</div>
+                <div class="skill">Low Level Systems</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-wrapper" data-link-src="https://www.zaber.com/">
+            <div class="image-wrapper">
+              <img
+                src="assets/images/zaber_logo.webp"
+                loading="lazy"
+                alt="Zaber Capstone"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">
+                Capstone for Zaber Technologies ↗ - 2021
+              </h3>
+              <div class="summary">
+                My capstone team and I partnered with Zaber Technologies to
+                improve the resolution and reliability of their interferometer
+                system. By analyzing environmental effects and designing a
+                physical datum, we reduced noise and improved measurement
+                stability at the nanometer scale.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Fourier Analysis</div>
+                <div class="skill">FEA</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-video-src="assets/videos/barge_demo.mp4"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/barge_pic.webp"
+                loading="lazy"
+                alt="Barge Mechatronics Project"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">Rocket Barge - 2019</h3>
+              <div class="summary">
+                In a mechanical engineering course, we designed a barge to
+                transport a rocket, similar to those used by SpaceX. Our design
+                didn't have the fastest hull shape, but it could maneuver
+                quickly without tipping the rocket. It was a fun challenge that
+                blended hands-on design with principles of buoyancy and control.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Balance</div>
+                <div class="skill">Material Selection</div>
+                <div class="skill">Vessel Design</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-video-src="assets/videos/train_demo.mp4"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/train_pic.webp"
+                loading="lazy"
+                alt="Train University Project"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">Rail Rider - 2019</h3>
+              <div class="summary">
+                In a mechanical design course, we built a train to run an
+                obstacle course. Ours was wildly overpowered for how little grip
+                it had, so it sped around the track in a near-constant burnout.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Engineering Design Cycle</div>
+                <div class="skill">Prototyping</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-img-src="assets/images/tree_pic.jpg"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/tree_pic.webp"
+                loading="lazy"
+                alt="Jewellery Tree"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">Jewellery Tree - 2019</h3>
+              <div class="summary">
+                I designed, 3D printed, and hand painted a custom jewelry tree
+                for my partner, combining practical design with a personal
+                touch.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">3D Printing</div>
+                <div class="skill">Mechanical Design</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-img-src="assets/images/philips_projects.png"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/philips_pic.webp"
+                loading="lazy"
+                alt="Philip's Lighting"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">Signify Projects - 2018</h3>
+              <div class="summary">
+                I completed an engineering co-op at Signify (formerly Philip's
+                Lighting), where I focused on continuous improvement for the
+                factory floor. I designed and built a variety of tools and
+                systems to support production and streamline workflows. Linked
+                below are a few examples of the solutions I created.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Sheet Metal Design</div>
+                <div class="skill">Lean Manufacturing</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="project-wrapper"
+            data-video-src="assets/videos/claw_demo.mp4"
+          >
+            <div class="image-wrapper">
+              <img
+                src="assets/images/claw_pic.webp"
+                loading="lazy"
+                alt="Claw University Project"
+                class="project-image"
+              />
+            </div>
+            <div class="project-detail-wrapper">
+              <h3 class="project-title">Claw - 2017</h3>
+              <div class="summary">
+                My design team built a remote-operated claw to pick up a range
+                of small household objects—cans, cloths, rulers, pencils, and
+                more. It was suspended on the end of a long cord and used sonar
+                to trigger actuation. The final design was incredibly reliable,
+                and I was proud of how well it performed.
+              </div>
+              <div class="skill-wrapper">
+                <div class="skill">Embedded System</div>
+                <div class="skill">Sonar</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-        <button class="lightbox-close" id="lightbox-close" aria-label="Close project preview">✕</button>
-        <video id="lightbox-video" class="hidden" muted autoplay loop controls></video>
-        <img id="lightbox-image" class="hidden" alt="Expanded view" />
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project preview"
+    >
+      <button
+        class="lightbox-close"
+        id="lightbox-close"
+        aria-label="Close project preview"
+      >
+        ✕
+      </button>
+      <video
+        id="lightbox-video"
+        class="hidden"
+        muted
+        autoplay
+        loop
+        controls
+      ></video>
+      <img id="lightbox-image" class="hidden" alt="Expanded view" />
     </div>
     <div class="bottom-banner" id="bottom-banner">
-        <img id="cookie-gif" class="cookie-gif hidden" data-src="assets/images/cookieman.gif" alt="Cookie Man" />
-        <p id="cookie-text" class="cookie-text hidden">no tracking. just snacking.</p>
+      <img
+        id="cookie-gif"
+        class="cookie-gif hidden"
+        data-src="assets/images/cookieman.gif"
+        alt="Cookie Man"
+      />
+      <p id="cookie-text" class="cookie-text hidden">
+        no tracking. just snacking.
+      </p>
     </div>
     <script src="assets/js/portfolio.min.js" type="module"></script>
-</body>
-
+  </body>
 </html>

@@ -1,0 +1,6 @@
+# Generated/minified assets
+**/*.min.css
+**/*.min.js
+
+# Generated workout history
+workouts/data/history.json
