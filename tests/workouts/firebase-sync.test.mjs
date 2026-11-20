@@ -115,8 +115,9 @@ async function harness({
     },
     console: { error() {}, warn() {} },
     confirm: () => true,
-    setTimeout: (callback) => {
+    setTimeout: (callback, delay) => {
       const id = ++timerId;
+      callback.delay = delay;
       timers.set(id, callback);
       return id;
     },
@@ -188,6 +189,18 @@ async function harness({
         timers.clear();
         for (const callback of pending) await callback();
       }
+    },
+
+    async runDelay(delay) {
+      for (const [id, callback] of [...timers]) {
+        if (callback.delay !== delay) continue;
+        timers.delete(id);
+        await callback();
+      }
+    },
+
+    get retryTimers() {
+      return [...timers.values()].filter((callback) => callback.delay === 30000).length;
     },
 
     async live() {
@@ -326,6 +339,59 @@ test("a stale listener error cannot change signed-out controls", async () => {
   assert.equal(h.element("cloud-retry").hidden, true);
   assert.equal(h.element("cloud-status").textContent, message);
 });
+test("sync status switches immediately from saved to saving on every edit", async () => {
+  const h = await harness();
+  await h.login("alice");
+  await h.flush();
+  assert.equal(h.element("cloud-status").textContent, "saved.");
+  h.edit("Squat");
+  assert.equal(h.element("cloud-status").textContent, "saving...");
+  await h.runDelay(1200);
+  assert.equal(h.element("cloud-status").textContent, "saved.");
+  h.edit("Front squat");
+  assert.equal(h.element("cloud-status").textContent, "saving...");
+});
+
+test("retry sync waits 30 seconds without resetting on edits and resets after syncing", async () => {
+  const h = await harness();
+  await h.login("alice");
+  await h.flush();
+  h.edit("Squat");
+  assert.equal(h.element("cloud-retry").hidden, true);
+  assert.equal(h.retryTimers, 1);
+  h.edit("Front squat");
+  assert.equal(h.retryTimers, 1);
+  await h.runDelay(30000);
+  assert.equal(h.element("cloud-retry").hidden, false);
+  await h.runDelay(1200);
+  assert.equal(h.element("cloud-retry").hidden, true);
+  assert.equal(h.retryTimers, 0);
+  h.edit("Squat again");
+  assert.equal(h.element("cloud-retry").hidden, true);
+  await h.login(null);
+  assert.equal(h.retryTimers, 0);
+  await h.runDelay(30000);
+  assert.equal(h.element("cloud-retry").hidden, true);
+});
+
+test("retry sync appears immediately on definite errors", async () => {
+  const h = await harness();
+  await h.login("alice");
+  await h.flush();
+  h.offline();
+  h.edit("Pending squat");
+  assert.equal(h.element("cloud-retry").hidden, true);
+  await h.runDelay(1200);
+  assert.equal(h.element("cloud-retry").hidden, false);
+  assert.equal(h.element("cloud-retry").disabled, false);
+  h.online();
+  await h.click("cloud-retry");
+  await h.runDelay(1200);
+  assert.equal(h.element("cloud-retry").hidden, true);
+  h.listenerError(new Error("Listener disconnected"));
+  assert.equal(h.element("cloud-retry").hidden, false);
+});
+
 test("another account never receives previous account or demo data", async () => {
   const h = await harness();
   await h.login("alice");

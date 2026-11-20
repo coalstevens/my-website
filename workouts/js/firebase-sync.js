@@ -38,19 +38,34 @@ let generation = 0,
   timer,
   unsubscribe,
   refreshAgain = false;
+let retryTimer = null,
+  retryDelayed = false,
+  syncError = false;
 
 const message = (text) => {
   $("cloud-status").textContent = text;
 };
 
 function controls() {
+  const pending = Boolean(user && !conflict && (dirty || !connected || loading || saving));
+  if (!pending) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+    retryDelayed = false;
+  } else if (retryTimer === null && !retryDelayed) {
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      retryDelayed = true;
+      controls();
+    }, 30000);
+  }
   $("cloud-signin").hidden = Boolean(user);
   $("cloud-signout").hidden = !user;
   $("cloud-account").textContent = user?.email || "";
   $("demo-reset").hidden = Boolean(user);
   $("cloud-resolve").hidden = !conflict;
   $("cloud-resolve").disabled = loading || saving;
-  $("cloud-retry").hidden = !user || (!dirty && connected && !conflict);
+  $("cloud-retry").hidden = !user || conflict || !(syncError || (pending && retryDelayed));
   $("cloud-retry").disabled = loading || saving || conflict;
   $("cloud-export").disabled = !bridge()?.ready || Boolean(user && !connected);
 }
@@ -117,7 +132,7 @@ async function sync() {
   saving = true;
   message(
     navigator.onLine
-      ? "Saving…"
+      ? "saving..."
       : "Offline · changes pending. They will sync when the connection returns.",
   );
   controls();
@@ -145,23 +160,26 @@ async function sync() {
       });
     });
     if (token !== generation) return;
+    syncError = false;
     baseline = next.workouts;
     revision = expected + 1;
     dirty = JSON.stringify(bridge().snapshot()) !== serialized;
     persist();
     message(
       dirty
-        ? "Saved locally · saving your latest edits…"
-        : "Saved · synced to your account.",
+        ? "saving..."
+        : "saved.",
     );
     if (dirty) schedule();
   } catch (error) {
     if (token !== generation) return;
     if (error.code === "workout/conflict") showConflict();
-    else
+    else {
+      syncError = true;
       message(
         `${explain(error)} Changes are pending on this device; retry when connected.`,
       );
+    }
   } finally {
     if (token === generation) {
       saving = false;
@@ -183,6 +201,7 @@ async function refresh(discardPending = false) {
   const token = generation,
     uid = user.uid;
   loading = true;
+  syncError = false;
   controls();
   try {
     const remote = await readCloud(uid);
@@ -193,7 +212,7 @@ async function refresh(discardPending = false) {
         showConflict();
         return;
       }
-      message("Connected · saving pending changes…");
+      message("saving...");
       return;
     }
     if (
@@ -203,7 +222,7 @@ async function refresh(discardPending = false) {
       !discardPending
     ) {
       bridge().lock(false);
-      message("Saved · synced to your account.");
+      message("saved.");
       return;
     }
     const snapshot = remote.exists
@@ -218,10 +237,11 @@ async function refresh(discardPending = false) {
     persist();
     bridge().lock(false);
     message(
-      dirty ? "Creating your workout log…" : "Saved · synced to your account.",
+      dirty ? "saving..." : "saved.",
     );
   } catch (error) {
     if (token !== generation) return;
+    syncError = true;
     message(
       `${explain(error)} ${connected ? "Your account’s cached workouts remain available." : "Could not load your account. Retry to continue; no empty log has been created."}`,
     );
@@ -254,10 +274,11 @@ function watch(uid, token) {
     },
     (error) => {
       if (token !== generation) return;
+      syncError = true;
       message(
-        `${explain(error)} Live updates unavailable; use retry connection.`,
+        `${explain(error)} Live updates unavailable; use retry sync.`,
       );
-      $("cloud-retry").hidden = false;
+      controls();
     },
   );
 }
@@ -265,12 +286,13 @@ function watch(uid, token) {
 window.addEventListener("workout-local-change", () => {
   if (!user || !connected) return; // Demo edits can never enter an account.
   dirty = true;
-  if (persist())
-    message(
-      navigator.onLine
-        ? "Saved on this device · saving…"
-        : "Offline · changes pending on this device.",
-    );
+  // Replace the old success status immediately, before serializing the cache.
+  message(
+    navigator.onLine
+      ? "saving..."
+      : "Offline · changes pending on this device.",
+  );
+  persist();
   schedule();
   controls();
 });
@@ -343,6 +365,10 @@ $("demo-reset").addEventListener("click", () => {
 async function start(account) {
   const token = ++generation;
   clearTimeout(timer);
+  clearTimeout(retryTimer);
+  retryTimer = null;
+  retryDelayed = false;
+  syncError = false;
   unsubscribe?.();
   user = account;
   revision = 0;
