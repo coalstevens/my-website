@@ -189,7 +189,7 @@ function exerciseModifiers(exercise, ei) {
     <div class="exercise-toggle-options"><label><input type="checkbox" data-weighted="${ei}" ${exercise.weighted ? "checked" : ""}> weighted</label>
     <label><input type="checkbox" data-barbell="${ei}" ${exercise.barbell ? "checked" : ""}> barbell</label>
     <label><input type="checkbox" data-unilateral="${ei}" ${exercise.unilateral ? "checked" : ""}> unilateral</label></div>
-    <div class="exercise-select-options"><label class="set-count-control"><span>sets</span><select data-set-count="${ei}" aria-label="${escape(exercise.name)} number of sets">${Array.from({ length: Math.max(20, exercise.values.length) }, (_, i) => `<option value="${i + 1}" ${exercise.values.length === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>
+    <div class="exercise-select-options">
     <label class="measurement-control"><span>measure</span><select data-measurement="${ei}" aria-label="${escape(exercise.name)} measurement"><option value="reps" ${exercise.measurement === "reps" ? "selected" : ""}>reps</option><option value="duration" ${exercise.measurement === "duration" ? "selected" : ""}>duration</option><option value="repeaters" ${exercise.measurement === "repeaters" ? "selected" : ""}>repeaters</option></select></label>
     <label class="superset-control"><span>superset</span><select data-superset="${ei}" aria-label="${escape(exercise.name)} superset group"><option value="">none</option>${["A", "B", "C", "D"].map((group) => `<option value="${group}" ${exercise.superset === group ? "selected" : ""}>${group.toLowerCase()}</option>`).join("")}</select></label></div>
   </div>`;
@@ -294,7 +294,7 @@ function render() {
     .map(
       (exercise, ei) => `
     <article class="exercise${editingExercises.has(ei) ? " template-editing" : ""}"><div class="exercise-heading"><button type="button" class="template-edit" data-edit-template="${ei}" aria-label="${editingExercises.has(ei) ? "Finish editing" : "Edit"} ${escape(exercise.name)} template" aria-expanded="${editingExercises.has(ei)}" title="${editingExercises.has(ei) ? "Done editing template" : "Edit exercise template"}">${editingExercises.has(ei) ? "done" : pencilIcon}</button><div>${editingExercises.has(ei) || !exercise.name ? `<label class="exercise-name-label" for="exercise-name-${ei}">exercise name</label><input class="exercise-name-input" id="exercise-name-${ei}" data-exercise-name="${ei}" placeholder="Exercise name" maxlength="160" value="${escape(exercise.name)}">` : `<h2>${escape(exercise.name)}</h2>`}<p class="exercise-subtitle">${exercise.barbell ? "barbell" : exercise.weighted ? "weighted" : "bodyweight"}</p>${editingExercises.has(ei) ? `<label for="exercise-notes-${ei}">exercise notes</label><textarea class="exercise-notes-input" id="exercise-notes-${ei}" data-exercise-notes="${ei}" maxlength="2000" placeholder="Setup, cues, rest time…">${escape(exercise.notes)}</textarea>` : exercise.notes ? `<p class="exercise-notes">${escape(exercise.notes)}</p>` : ""}</div>${exercise.superset && !editingExercises.has(ei) ? `<span class="exercise-tag" data-superset-color="${escape(exercise.superset)}" title="superset ${escape(exercise.superset.toLowerCase())}"><svg class="superset-emblem" viewBox="0 0 28 25" role="img" aria-label="superset ${escape(exercise.superset)}"><path d="M3 6 8 2h12l5 4-11 17Z" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/><text x="14" y="15" text-anchor="middle">S</text></svg></span>` : ""}${editingExercises.has(ei) ? exerciseModifiers(exercise, ei) : ""}</div>
-    <div class="sets" style="--result-columns: ${exercise.fields.length}"><div class="set-columns" aria-hidden="true"><span>SET</span>${exercise.fields.map((field) => `<span>${escape(field)}</span>`).join("")}</div>${exercise.values.map((set, si) => `<div class="set-row"><span class="set-number">${String(si + 1).padStart(2, "0")}</span>${set.map((v, fi) => `<div><label for="value-${ei}-${si}-${fi}">${escape(exercise.fields[fi])}</label><span class="field-entry"><input id="value-${ei}-${si}-${fi}" aria-label="${escape(exercise.name)}, set ${si + 1}, ${escape(exercise.fields[fi])}" data-exercise="${ei}" data-set="${si}" data-field="${fi}" type="${String(v).trim() !== "" && !Number.isFinite(Number(v)) ? "text" : "number"}" inputmode="decimal" min="0" step="any" value="${escape(v)}">${/weight/i.test(exercise.fields[fi]) ? `<span class="plate-suggestion" data-plate-exercise="${ei}" data-plate-set="${si}" data-plate-field="${fi}" ${exercise.barbell ? "" : "hidden"}></span>` : ""}</span><span class="previous" title="Previous workout" aria-label="Previous: ${escape(exercise.previous[si][fi])}">was ${escape(exercise.previous[si][fi])}</span></div>`).join("")}</div>`).join("")}</div>
+    <div class="sets" style="--result-columns: ${exercise.fields.length}"><div class="set-columns" aria-hidden="true"><span>SET</span>${exercise.fields.map((field) => `<span>${escape(field)}</span>`).join("")}</div>${exercise.values.map((set, si) => `<div class="set-row"><span class="set-number">${String(si + 1).padStart(2, "0")}</span>${set.map((v, fi) => `<div><label for="value-${ei}-${si}-${fi}">${escape(exercise.fields[fi])}</label><span class="field-entry"><input id="value-${ei}-${si}-${fi}" aria-label="${escape(exercise.name)}, set ${si + 1}, ${escape(exercise.fields[fi])}" data-exercise="${ei}" data-set="${si}" data-field="${fi}" type="${String(v).trim() !== "" && !Number.isFinite(Number(v)) ? "text" : "number"}" inputmode="decimal" min="0" step="any" value="${escape(v)}">${/weight/i.test(exercise.fields[fi]) ? `<span class="plate-suggestion" data-plate-exercise="${ei}" data-plate-set="${si}" data-plate-field="${fi}" ${exercise.barbell ? "" : "hidden"}></span>` : ""}</span><span class="previous" title="Previous workout" aria-label="Previous: ${escape(exercise.previous[si][fi])}">was ${escape(exercise.previous[si][fi])}</span></div>`).join("")}</div>`).join("")}${editingExercises.has(ei) ? `<div class="set-count-actions" role="group" aria-label="${escape(exercise.name)} number of sets"><button type="button" data-set-adjust="${ei}" data-delta="1" aria-label="Add a set to ${escape(exercise.name)}" title="Add set" ${exercise.values.length >= 20 ? "disabled" : ""}>+</button><button type="button" data-set-adjust="${ei}" data-delta="-1" aria-label="Remove last set from ${escape(exercise.name)}" title="Remove last set" ${exercise.values.length <= 1 ? "disabled" : ""}>−</button></div>` : ""}</div>
     ${exercise.setup !== undefined && exercise.name.toLowerCase() !== "squat" ? `<div class="setup"><label for="setup-${ei}">PLATE SETUP</label><input id="setup-${ei}" data-setup="${ei}" value="${escape(exercise.setup)}"></div>` : ""}</article>`,
     )
     .join("");
@@ -302,6 +302,27 @@ function render() {
 }
 
 document.querySelector("#exercises").addEventListener("click", (event) => {
+  const adjust = event.target.closest("[data-set-adjust]");
+  if (adjust) {
+    const index = Number(adjust.dataset.setAdjust);
+    if (!editingExercises.has(index)) return;
+    const exercise = state.exercises[index];
+    const count = exercise.values.length + Number(adjust.dataset.delta);
+    if (count < 1 || count > Math.max(20, exercise.values.length)) return;
+    if (
+      exercise.values.slice(count).some((row) =>
+        row.some((value) => String(value ?? "").trim() !== ""),
+      ) && !confirm("Remove these sets and their recorded results?")
+    ) return;
+    ExerciseFields.setCount(exercise, count);
+    render();
+    updatePlateSuggestions();
+    save();
+    const selector = `[data-set-adjust="${index}"]`;
+    const preferred = document.querySelector(`${selector}[data-delta="${adjust.dataset.delta}"]`);
+    (preferred.disabled ? document.querySelector(`${selector}:not(:disabled)`) : preferred)?.focus();
+    return;
+  }
   const button = event.target.closest("[data-edit-template]");
   if (!button) return;
   const index = Number(button.dataset.editTemplate);
@@ -318,21 +339,6 @@ document.querySelector("#exercises").addEventListener("input", (event) => {
     renderCurrentAnalysis();
   } else if (input.dataset.exerciseNotes !== undefined) {
     state.exercises[input.dataset.exerciseNotes].notes = input.value;
-  } else if (input.dataset.setCount !== undefined) {
-    const exercise = state.exercises[input.dataset.setCount];
-    const count = Number(input.value);
-    const removesResults = exercise.values
-      .slice(count)
-      .some((row) => row.some((value) => String(value ?? "").trim() !== ""));
-    if (
-      removesResults &&
-      !confirm("Remove these sets and their recorded results?")
-    ) {
-      input.value = String(exercise.values.length);
-      return;
-    }
-    ExerciseFields.setCount(exercise, count);
-    render();
   } else if (input.dataset.weighted !== undefined) {
     setWeighted(state.exercises[input.dataset.weighted], input.checked);
     render();
