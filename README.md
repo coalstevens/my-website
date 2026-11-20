@@ -12,4 +12,4 @@ Built with HTML, CSS, and JavaScript, with Firebase for workout accounts and syn
 
 ---
 
-<sub>“No tracking, just snacking” is a little white lie, at least if you take it to mean nothing gets stored. The site remembers your theme, and the workout app stores local copies of your workout history and keeps you signed in and synced with the database. Google sign-in may also use cookies. No analytics or advertising trackers, though. The snacking is real.</sub>
+<sub>“No tracking, just snacking” is a little white lie, at least if you take it to mean nothing gets stored. The site remembers your theme, and the workout app stores local copies of your workout history and keeps you signed in and synced with the database. Google sign-in may also use cookies. No analytics or advertising trackers, though.</sub>
